@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>MadLoop | Digital Product Studio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #121212;
+            --dark-card: #1E1E1E;
+            --dark-text: #FFFFFF;
+            --accent: #FFD700;
+            --accent-light: #FFFACD;
+            --gray-text: #A0A0A0;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark-text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo-accent {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: var(--dark-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 15px;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--dark-text);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Mobile menu overlay */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 70px;
+            right: 20px;
+            background: linear-gradient(180deg, rgba(30,30,30,0.98), rgba(18,18,18,0.98));
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            z-index: 1100;
+        }
+
+        .mobile-nav a {
+            display: block;
+            padding: 10px 0;
+            color: var(--dark-text);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 650px;
+            z-index: 2;
+        }
+        
+        .hero-upper-title {
+            color: var(--accent);
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        
+        .hero-title {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.05;
+            margin-bottom: 18px;
+        }
+        
+        .hero-description {
+            font-size: 18px;
+            color: var(--gray-text);
+            margin-bottom: 28px;
+            max-width: 550px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 14px 26px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+            font-size: 15px;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--dark-bg);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 218, 0, 0.12);
+        }
+        
+        .btn-secondary {
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            background: transparent;
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(255, 218, 0, 0.06);
+            transform: translateY(-3px);
+        }
+        
+        .hero-visual {
+            position: absolute;
+            right: -50px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50%;
+            z-index: 1;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        /* Sections Common Styling */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+        
+        .section-title {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .section-subtitle {
+            color: var(--gray-text);
+            font-size: 18px;
+        }
+        
+        /* What We Do Section */
+        .mission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .mission-content h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        
+        .mission-content p {
+            color: var(--gray-text);
+            margin-bottom: 18px;
+            font-size: 17px;
+        }
+        
+        .mission-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .mission-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255, 218, 0, 0.08), transparent);
+            z-index: 1;
+        }
+        
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: var(--dark-card);
+            padding: 30px;
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .service-icon {
+            font-size: 40px;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        
+        .service-title {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        
+        .service-description {
+            color: var(--gray-text);
+            margin-bottom: 20px;
+        }
+        
+        .service-features {
+            list-style: none;
+        }
+        
+        .service-features li {
+            margin-bottom: 8px;
+            color: var(--gray-text);
+            display: flex;
+            align-items: center;
+        }
+        
+        .service-features li::before {
+            content: '•';
+            color: var(--accent);
+            margin-right: 10px;
+        }
+        
+        /* Why Choose Us Section */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .value-card {
+            text-align: center;
+            padding: 30px;
+            background: transparent;
+            border-radius: 8px;
+        }
+        
+        .value-icon {
+            font-size: 40px;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        
+        .value-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .value-description {
+            color: var(--gray-text);
+        }
+        
+        /* Portfolio Section */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .portfolio-card {
+            background-color: var(--dark-card);
+            border-radius: 10px;
+            overflow: hidden;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .portfolio-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255, 218, 0, 0.12), transparent);
+            z-index: 1;
+        }
+        
+        .portfolio-placeholder {
+            text-align: center;
+            z-index: 2;
+            padding: 20px;
+        }
+        
+        .portfolio-placeholder i {
+            font-size: 50px;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        
+        .portfolio-placeholder h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .portfolio-placeholder p {
+            color: var(--gray-text);
+        }
+        
+        /* Process Section */
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 60px 0;
+            gap: 20px;
+        }
+        
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--dark-card);
+            z-index: 1;
+        }
+        
+        .process-step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            color: var(--dark-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+        
+        .step-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .step-description {
+            color: var(--gray-text);
+            font-size: 14px;
+            max-width: 220px;
+            margin: 0 auto;
+        }
+        
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .about-content p {
+            color: var(--gray-text);
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            background-color: var(--dark-card);
+            padding: 80px 0;
+            border-radius: 20px;
+        }
+        
+        .cta-title {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .cta-description {
+            color: var(--gray-text);
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 18px;
+        }
+        
+        /* Contact / Form */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .contact-card {
+            background: var(--dark-card);
+            padding: 24px;
+            border-radius: 12px;
+        }
+
+        .contact-card h4 {
+            margin-bottom: 14px;
+        }
+
+        .contact-card p { color: var(--gray-text); margin-bottom: 12px; }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            background: #111;
+            border: 1px solid rgba(255,255,255,0.04);
+            color: var(--dark-text);
+            resize: vertical;
+        }
+
+        .contact-form button {
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: none;
+            background: var(--accent);
+            color: var(--dark-bg);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-card);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-description {
+            color: var(--gray-text);
+            margin: 20px 0;
+            max-width: 350px;
+        }
+        
+        .footer-heading {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--gray-text);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent);
+            color: var(--dark-bg);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            color: var(--gray-text);
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 48px;
+            }
+            
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .mission-image {
+                order: -1;
+            }
+            
+            .process-steps {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .process-steps::before {
+                display: none;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-title {
+                font-size: 40px;
+            }
+            
+            .hero-visual {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mobile-nav {
+                right: 16px;
+                left: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Mad<span class="logo-accent">Loop</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#portfolio">Work</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button id="mobileBtn" class="mobile-menu-btn" aria-label="Open menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Mobile nav -->
+        <div id="mobileNav" class="mobile-nav" aria-hidden="true">
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
+            <a href="#portfolio">Work</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-upper-title">Innovate. Build. Launch.</div>
+                <h1 class="hero-title">MadLoop: Your Digital Product Studio</h1>
+                <p class="hero-description">We craft high-end mobile apps, web platforms, and digital experiences that turn ideas into market-ready realities. From concept to launch, we deliver premium solutions for startups and businesses.</p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">Start Your Project</a>
+                    <a href="#portfolio" class="btn btn-secondary">View Our Work</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+            <!-- Abstract visual representation -->
+            <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                <path d="M100,200 C200,100 300,300 400,200 C500,100 600,300 600,200" stroke="#FFD700" stroke-width="4" fill="none" stroke-dasharray="10,6"/>
+                <circle cx="100" cy="200" r="15" fill="#FFD700"/>
+                <circle cx="400" cy="200" r="15" fill="#FFD700"/>
+                <circle cx="600" cy="200" r="15" fill="#FFD700"/>
+                <rect x="250" y="150" width="100" height="100" stroke="#FFD700" stroke-width="2" fill="none"/>
+                <circle cx="300" cy="200" r="30" stroke="#FFD700" stroke-width="2" fill="none"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- What We Do Section -->
+    <section id="mission">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What We Do</h2>
+                <p class="section-subtitle">Bridging bold ideas with polished digital realities</p>
+            </div>
+            <div class="mission-grid">
+                <div class="mission-content">
+                    <h3>Our Mission</h3>
+                    <p>At MadLoop, we specialize in software development, product design, and digital solutions. We help founders and businesses transform ideas into fully-functioning, market-ready products.</p>
+                    <p>MadLoop exists to bridge the gap between bold ideas and polished digital realities. We create high-end mobile apps, web platforms, UI/UX systems, branding, and strategic digital experiences.</p>
+                    <p>Our philosophy is simple: innovation through collaboration. Every product we design is minimal, bold, and built with long-term scalability in mind.</p>
+                </div>
+                <div class="mission-image" aria-hidden="true">
+                    <!-- Placeholder for mission image -->
+                    <div style="height: 400px; background: linear-gradient(45deg, #1E1E1E, #2A2A2A); display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-lightbulb" style="font-size: 80px; color: #FFD700;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" style="background-color: #1A1A1A;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Services</h2>
+                <p class="section-subtitle">End-to-end digital product development, from strategy to launch</p>
+            </div>
+            <div class="services-grid">
+                <!-- Product Development -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 class="service-title">Product Development</h3>
+                    <p class="service-description">Full-cycle product creation, turning ideas into scalable digital solutions.</p>
+                    <ul class="service-features">
+                        <li>Strategic planning to align with your business goals</li>
+                        <li>Agile development for rapid iteration and quality</li>
+                        <li>Post-launch support to ensure ongoing success</li>
+                    </ul>
+                </div>
+                
+                <!-- Mobile App Development -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="service-title">Mobile App Development</h3>
+                    <p class="service-description">High-end mobile apps that engage users and drive results.</p>
+                    <ul class="service-features">
+                        <li>Native iOS and Android development for optimal performance</li>
+                        <li>Intuitive UI/UX integration for seamless experiences</li>
+                        <li>Testing and optimization for app store success</li>
+                    </ul>
+                </div>
+                
+                <!-- Web Development -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="service-title">Web Development</h3>
+                    <p class="service-description">Custom web platforms built for speed, security, and scalability.</p>
+                    <ul class="service-features">
+                        <li>Responsive design for all devices and browsers</li>
+                        <li>Backend integration for robust functionality</li>
+                        <li>SEO-optimized code for better visibility</li>
+                    </ul>
+                </div>
+                
+                <!-- UI/UX Design -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-pencil-ruler"></i>
+                    </div>
+                    <h3 class="service-title">UI/UX Design</h3>
+                    <p class="service-description">User-centered design systems that elevate digital experiences.</p>
+                    <ul class="service-features">
+                        <li>Research-driven wireframes and prototypes</li>
+                        <li>Consistent design languages for brand cohesion</li>
+                        <li>Accessibility-focused interfaces for inclusivity</li>
+                    </ul>
+                </div>
+                
+                <!-- Branding & Identity -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="service-title">Branding & Identity</h3>
+                    <p class="service-description">Bold branding that defines your digital presence.</p>
+                    <ul class="service-features">
+                        <li>Logo and visual identity creation</li>
+                        <li>Brand guidelines for consistent messaging</li>
+                        <li>Digital asset development for marketing</li>
+                    </ul>
+                </div>
+                
+                <!-- Digital Strategy -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chess"></i>
+                    </div>
+                    <h3 class="service-title">Digital Strategy</h3>
+                    <p class="service-description">Data-driven strategies to guide your product journey.</p>
+                    <ul class="service-features">
+                        <li>Market analysis and competitive insights</li>
+                        <li>Roadmap planning for growth and innovation</li>
+                        <li>Performance tracking and optimization</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-us">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose MadLoop?</h2>
+                <p class="section-subtitle">We stand out by delivering premium, design-driven solutions that prioritize results</p>
+            </div>
+            <div class="value-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="value-title">Expertise in Innovation</h3>
+                    <p class="value-description">Our team blends tech prowess with creative vision to build products that stand out.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="value-title">Seamless Collaboration</h3>
+                    <p class="value-description">We work closely with you, from idea to launch, ensuring your vision is realized.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3 class="value-title">Proven Results</h3>
+                    <p class="value-description">High-quality outputs that drive user engagement and business growth.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3 class="value-title">Premium Quality</h3>
+                    <p class="value-description">Minimal, bold designs that feel modern and timeless.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" style="background-color: #1A1A1A;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Work</h2>
+                <p class="section-subtitle">Selected snapshots of our craft — full case studies coming soon</p>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-card" aria-hidden="true">
+                    <div class="portfolio-placeholder">
+                        <i class="fas fa-image"></i>
+                        <h3>Mobile App Case Study</h3>
+                        <p>Design-led mobile experience focused on retention and usability.</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-card" aria-hidden="true">
+                    <div class="portfolio-placeholder">
+                        <i class="fas fa-desktop"></i>
+                        <h3>Web Platform</h3>
+                        <p>Scalable web platform built for performance and growth.</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-card" aria-hidden="true">
+                    <div class="portfolio-placeholder">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Marketing & Growth Suite</h3>
+                        <p>Data-driven marketing toolkit designed for acquisition.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-card" aria-hidden="true">
+                    <div class="portfolio-placeholder">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <h3>Product UX System</h3>
+                        <p>Modular design system to scale product experiences fast.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-card" aria-hidden="true">
+                    <div class="portfolio-placeholder">
+                        <i class="fas fa-brain"></i>
+                        <h3>AI Integration</h3>
+                        <p>Smart features & automation that enhance user value.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Process</h2>
+                <p class="section-subtitle">Clear steps that move ideas to launch</p>
+            </div>
+
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Discovery</div>
+                    <div class="step-description">Workshops, user research, and goal alignment to define the right problem.</div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Strategy</div>
+                    <div class="step-description">Roadmaps, technical planning, and milestone-based delivery strategies.</div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Design</div>
+                    <div class="step-description">Wireframes, prototypes, and pixel-perfect UI systems focused on usability.</div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Development</div>
+                    <div class="step-description">Robust engineering, test automation, and iterative releases.</div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">5</div>
+                    <div class="step-title">Launch & Growth</div>
+                    <div class="step-description">Launch support, analytics, and continuous optimization for scale.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" style="background-color: #0f0f0f;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About MadLoop</h2>
+                <p class="section-subtitle">A modern studio for creators and builders</p>
+            </div>
+            <div class="about-content">
+                <p>MadLoop is a product-first studio that combines design sensibility with engineering discipline. We partner with startups and companies to build meaningful digital products — apps, platforms, and systems that users love.</p>
+                <p>Founded with the belief that great products come from focused teams, MadLoop blends research, design, and engineering into a single looped process: iterate fast, learn, and deliver value.</p>
+                <p>We value clarity, craftsmanship, and results. Our work is minimal, bold, and built to scale.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta">
+        <div class="container">
+            <div class="cta-section">
+                <h3 class="cta-title">Ready to build something great?</h3>
+                <p class="cta-description">Tell us about your idea — we’ll help you shape it into a real product and take it to market.</p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">Start Your Project</a>
+                    <a href="#portfolio" class="btn btn-secondary">See Examples</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get in Touch</h2>
+                <p class="section-subtitle">Let’s talk about your product and the next steps</p>
+            </div>
+
+            <div class="contact-grid">
+                <div>
+                    <div class="contact-card">
+                        <h4>Contact</h4>
+                        <p>Prefer email? Reach us at:</p>
+                        <p style="color: var(--accent); font-weight:600;">hello@madloop.com</p>
+                        <p style="margin-top:12px;">Office: Cairo, Egypt</p>
+                        <div class="social-links" style="margin-top:18px;">
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" aria-label="Dribbble"><i class="fab fa-dribbble"></i></a>
+                        </div>
+                    </div>
+
+                    <div style="height:20px;"></div>
+
+                    <div class="contact-card">
+                        <h4>Quick info</h4>
+                        <p class="contact-meta" style="color:var(--gray-text);">Avg turnaround for MVP builds: 8–12 weeks</p>
+                        <p class="contact-meta" style="color:var(--gray-text);">Available for remote & on-site collaborations</p>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="contact-card contact-form" aria-labelledby="contact-form">
+                        <h4 id="contact-form">Start a conversation</h4>
+                        <form onsubmit="submitContact(event)">
+                            <input type="text" name="name" placeholder="Your name" required />
+                            <input type="email" name="email" placeholder="Email address" required />
+                            <input type="text" name="company" placeholder="Company (optional)" />
+                            <textarea name="message" rows="6" placeholder="Brief about your project" required></textarea>
+                            <button type="submit">Send Message</button>
+                        </form>
+                        <p style="color:var(--gray-text); margin-top:12px; font-size:13px;">We typically reply within 1–2 business days.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4 class="footer-heading">MadLoop</h4>
+                    <p class="footer-description">MadLoop is a digital product studio: development, design, branding, and growth. We partner with teams to build great products.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; <span id="year"></span> MadLoop — All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobileBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        let mobileOpen = false;
+
+        mobileBtn.addEventListener('click', () => {
+            mobileOpen = !mobileOpen;
+            if (mobileOpen) {
+                mobileNav.style.display = 'block';
+                mobileNav.setAttribute('aria-hidden', 'false');
+                mobileBtn.innerHTML = '<i class="fas fa-times"></i>';
+            } else {
+                mobileNav.style.display = 'none';
+                mobileNav.setAttribute('aria-hidden', 'true');
+                mobileBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+
+        // Close mobile nav on link click
+        mobileNav.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                mobileNav.style.display = 'none';
+                mobileNav.setAttribute('aria-hidden', 'true');
+                mobileBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                mobileOpen = false;
+            });
+        });
+
+        // Fill copyright year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Simple client-side "submit" handler (demo only)
+        function submitContact(e) {
+            e.preventDefault();
+            const form = e.target;
+            const data = {
+                name: form.name.value.trim(),
+                email: form.email.value.trim(),
+                company: form.company.value.trim(),
+                message: form.message.value.trim()
+            };
+            // Demo: show a lightweight confirmation (replace with real API)
+            alert('Thanks, ' + (data.name || 'there') + '! Your message was sent — we will reply soon.');
+            form.reset();
+        }
+    </script>
+</body>
+</html>
